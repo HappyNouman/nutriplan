@@ -11,6 +11,7 @@ export type DayOfWeek =
   | 'SUNDAY';
 
 export interface PlannedMeal {
+  itemId: number; // sent back when the user presses "Swap"
   mealType: MealType;
   mealId: number;
   name: string;

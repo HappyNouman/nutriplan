@@ -93,6 +93,42 @@ class PlanGeneratorTest {
     }
 
     @Test
+    void swapGivesADifferentMealOfTheSameType() {
+        List<Meal> meals = sampleMeals();
+        Meal current = meals.get(0);  // "BREAKFAST 255"
+
+        // Try many random picks, not just one
+        for (int seed = 0; seed < 20; seed++) {
+            Meal replacement = new PlanGenerator(new Random(seed)).pickReplacement(meals, current, 255);
+
+            assertEquals(MealType.BREAKFAST, replacement.getMealType());
+            assertNotEquals(current.getName(), replacement.getName());
+        }
+    }
+
+    @Test
+    void swapPicksOneOfTheThreeClosestMeals() {
+        List<Meal> meals = sampleMeals();
+        Meal current = meals.get(10);  // "DINNER 370"
+        // The other dinners are 405, 425, 465 and 510, so the 3 closest to 370 are 405, 425 and 465
+        Set<String> closest = Set.of("DINNER 405", "DINNER 425", "DINNER 465");
+
+        for (int seed = 0; seed < 20; seed++) {
+            Meal replacement = new PlanGenerator(new Random(seed)).pickReplacement(meals, current, 370);
+
+            assertTrue(closest.contains(replacement.getName()), "seed " + seed + " picked " + replacement.getName());
+        }
+    }
+
+    @Test
+    void swapFailsClearlyWhenThereIsNoOtherMeal() {
+        Meal onlySnack = Meal.builder().name("Apple").mealType(MealType.SNACK).calories(100).build();
+
+        assertThrows(IllegalStateException.class,
+                () -> generator.pickReplacement(List.of(onlySnack), onlySnack, 100));
+    }
+
+    @Test
     void failsClearlyWhenAMealTypeHasNoMeals() {
         var onlyBreakfasts = sampleMeals().stream().filter(m -> m.getMealType() == MealType.BREAKFAST).toList();
 

@@ -17,4 +17,9 @@ export class PlanService {
   generate(): Observable<MealPlan> {
     return this.http.post<MealPlan>(`${API_URL}/plans/generate`, null);
   }
+
+  /** Replaces one meal with a similar one. Returns the whole updated plan. */
+  swap(itemId: number): Observable<MealPlan> {
+    return this.http.post<MealPlan>(`${API_URL}/plans/items/${itemId}/swap`, null);
+  }
 }

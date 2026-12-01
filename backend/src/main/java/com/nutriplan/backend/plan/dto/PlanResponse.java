@@ -24,7 +24,8 @@ public record PlanResponse(Long id, LocalDate weekStart, int targetCalories,
     }
 
     /** Nutrition values are already multiplied by the number of servings. */
-    public record PlannedMeal(MealType mealType, Long mealId, String name, String description,
+    /** itemId = id of the plan item, needed by the "Swap" button. */
+    public record PlannedMeal(Long itemId, MealType mealType, Long mealId, String name, String description,
                               double servings, int calories, int proteinG, int carbsG, int fatG) {
     }
 
@@ -57,7 +58,7 @@ public record PlanResponse(Long id, LocalDate weekStart, int targetCalories,
     private static PlannedMeal toMeal(PlanItem item) {
         var m = item.getMeal();
         double s = item.getServings();
-        return new PlannedMeal(item.getMealType(), m.getId(), m.getName(), m.getDescription(), s,
+        return new PlannedMeal(item.getId(), item.getMealType(), m.getId(), m.getName(), m.getDescription(), s,
                 (int) Math.round(m.getCalories() * s), (int) Math.round(m.getProteinG() * s),
                 (int) Math.round(m.getCarbsG() * s), (int) Math.round(m.getFatG() * s));
     }

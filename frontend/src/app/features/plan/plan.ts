@@ -3,7 +3,7 @@ import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { errorMessage } from '../../core/http-errors';
-import { MEAL_TYPE_LABELS, MealPlan, PlanDay, todayIso } from './plan.models';
+import { MEAL_TYPE_LABELS, MealPlan, PlanDay, PlannedMeal, todayIso } from './plan.models';
 import { PlanService } from './plan.service';
 
 @Component({
@@ -23,6 +23,8 @@ export class Plan implements OnInit {
   protected readonly loading = signal(true);
   protected readonly generating = signal(false);
   protected readonly error = signal<string | null>(null);
+  /** The meal being swapped right now (to disable its button), or null. */
+  protected readonly swappingId = signal<number | null>(null);
 
   /** The plan needs a calorie target, which comes from the health profile. */
   protected readonly hasProfile = computed(() => this.auth.user()?.dailyCalories != null);
@@ -58,6 +60,22 @@ export class Plan implements OnInit {
       error: (err) => {
         this.error.set(errorMessage(err));
         this.generating.set(false);
+      },
+    });
+  }
+
+  /** The "Swap" button: the server picks a similar meal and sends back the updated plan. */
+  protected swap(meal: PlannedMeal): void {
+    this.swappingId.set(meal.itemId);
+    this.error.set(null);
+    this.planService.swap(meal.itemId).subscribe({
+      next: (plan) => {
+        this.plan.set(plan);
+        this.swappingId.set(null);
+      },
+      error: (err) => {
+        this.error.set(errorMessage(err));
+        this.swappingId.set(null);
       },
     });
   }

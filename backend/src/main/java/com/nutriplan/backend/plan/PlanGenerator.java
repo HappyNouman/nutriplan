@@ -99,6 +99,30 @@ public class PlanGenerator {
         return plan;
     }
 
+    /**
+     * The "Swap" button: picks a DIFFERENT meal of the same type with about the same calories.
+     * budget = the calories the current meal gives (meal calories × servings).
+     */
+    public Meal pickReplacement(List<Meal> meals, Meal current, double budget) {
+        // 1. All other meals of the same type (breakfast for breakfast, and so on)
+        List<Meal> options = new ArrayList<>();
+        for (Meal meal : meals) {
+            if (meal.getMealType() == current.getMealType() && !meal.getName().equals(current.getName())) {
+                options.add(meal);
+            }
+        }
+        if (options.isEmpty()) {
+            throw new IllegalStateException("No other " + current.getMealType() + " meals to swap with");
+        }
+
+        // 2. Closest to the budget first
+        options.sort(Comparator.comparingDouble(m -> Math.abs(servingsFor(m, budget) * m.getCalories() - budget)));
+
+        // 3. One of the 3 closest at random, so pressing Swap again can give something else
+        int howMany = Math.min(PICK_FROM_BEST, options.size());
+        return options.get(random.nextInt(howMany));
+    }
+
     /** Portion that brings the meal closest to the budget, rounded to 0.5 and kept between 0.5 and 2.5. */
     static double servingsFor(Meal meal, double budget) {
         double exact = budget / meal.getCalories();

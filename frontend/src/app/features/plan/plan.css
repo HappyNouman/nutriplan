@@ -142,6 +142,28 @@ a.regen:hover {
   border: 1px solid #eef2ee;
 }
 
+.meal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.swap {
+  border: none;
+  background: none;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.swap:hover:not(:disabled) {
+  background: var(--green-100);
+  color: var(--green-900);
+}
+
 .type {
   font-size: 0.7rem;
   font-weight: 700;

@@ -71,7 +71,12 @@
           <ul class="meals">
             @for (meal of day.meals; track meal.mealType) {
               <li class="meal">
-                <span class="type" [attr.data-type]="meal.mealType">{{ labels[meal.mealType] }}</span>
+                <div class="meal-top">
+                  <span class="type" [attr.data-type]="meal.mealType">{{ labels[meal.mealType] }}</span>
+                  <button class="swap" type="button" (click)="swap(meal)" [disabled]="swappingId() === meal.itemId">
+                    {{ swappingId() === meal.itemId ? '…' : '↻ Swap' }}
+                  </button>
+                </div>
                 <strong class="name">{{ meal.name }}</strong>
                 <span class="desc muted">{{ meal.description }}</span>
                 <span class="meta">{{ servingsLabel(meal.servings) }} · {{ meal.calories }} kcal</span>
