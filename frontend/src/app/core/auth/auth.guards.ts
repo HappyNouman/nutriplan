@@ -9,6 +9,16 @@ export const authGuard: CanActivateFn = () => {
   return auth.isLoggedIn() ? true : router.createUrlTree(['/login']);
 };
 
+/**
+ * Admin pages. Not an admin -> go to the home page.
+ * This only hides the page; the real protection is the backend (it answers 403 to non-admins).
+ */
+export const adminGuard: CanActivateFn = () => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  return auth.isAdmin() ? true : router.createUrlTree(['/']);
+};
+
 /** Login/Register pages. Already logged in -> go to the home page. */
 export const guestGuard: CanActivateFn = () => {
   const auth = inject(AuthService);

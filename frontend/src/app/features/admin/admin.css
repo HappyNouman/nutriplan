@@ -1,0 +1,130 @@
+.success {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--green-50);
+  color: var(--green-900);
+  border: 1px solid var(--green-100);
+  margin-bottom: 16px;
+}
+
+/* Form */
+.meal-form {
+  padding: 22px;
+  margin-bottom: 22px;
+}
+
+.meal-form h2 {
+  margin: 0 0 16px;
+  font-size: 1.15rem;
+}
+
+.row {
+  display: flex;
+  gap: 16px;
+}
+
+.grow {
+  flex: 1;
+}
+
+.numbers .field {
+  flex: 1;
+}
+
+/* select and textarea look like the global inputs */
+.field select,
+.field textarea {
+  font: inherit;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.field select.invalid {
+  border-color: var(--danger);
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.buttons .btn {
+  width: auto;
+  padding: 12px 24px;
+}
+
+/* Table */
+.table-panel {
+  padding: 8px 0;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 16px;
+  border-bottom: 1px solid #eef2ee;
+  white-space: nowrap;
+}
+
+th {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+td.name {
+  font-weight: 600;
+  white-space: normal;
+}
+
+tr.off td {
+  color: var(--text-muted);
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--green-100);
+  color: var(--green-900);
+}
+
+.badge-off {
+  background: #f1f1f1;
+  color: var(--text-muted);
+}
+
+.actions {
+  text-align: right;
+}
+
+.link {
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--green-700);
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.link.danger {
+  color: var(--danger);
+}
+
+@media (max-width: 600px) {
+  .row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

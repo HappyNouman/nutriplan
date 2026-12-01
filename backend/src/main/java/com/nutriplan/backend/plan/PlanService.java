@@ -43,7 +43,7 @@ public class PlanService {
         plan.getCheckedItems().clear();  // new meals = new shopping list, so start with nothing ticked
         plan.setTargetCalories(user.getDailyCalories());
         plan.setGeneratedAt(LocalDateTime.now());
-        generator.generate(mealRepository.findAll(), user.getDailyCalories())
+        generator.generate(mealRepository.findByDisabledFalse(), user.getDailyCalories())
                 .forEach(p -> plan.addItem(new PlanItem(p.meal(), p.day(), p.mealType(), p.servings())));
 
         planRepository.save(plan);  // cascade saves the items too
@@ -69,7 +69,7 @@ public class PlanService {
 
         // Keep about the same calories as the meal we are replacing
         double calories = item.getMeal().getCalories() * item.getServings();
-        Meal replacement = generator.pickReplacement(mealRepository.findAll(), item.getMeal(), calories);
+        Meal replacement = generator.pickReplacement(mealRepository.findByDisabledFalse(), item.getMeal(), calories);
 
         item.setMeal(replacement);
         item.setServings(PlanGenerator.servingsFor(replacement, calories));

@@ -29,6 +29,9 @@ export class AuthService {
     return token !== null && !isExpired(token);
   });
 
+  /** True for admins: shows the "Admin" link and lets them open the admin page. */
+  readonly isAdmin = computed(() => this._user()?.role === 'ADMIN');
+
   token(): string | null {
     return this._token();
   }

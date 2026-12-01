@@ -6,6 +6,9 @@
     <a routerLink="/plan" routerLinkActive="active">Meal plan</a>
     <a routerLink="/shopping" routerLinkActive="active">Shopping list</a>
     <a routerLink="/profile" routerLinkActive="active">Health profile</a>
+    @if (auth.isAdmin()) {
+      <a routerLink="/admin" routerLinkActive="active">Admin</a>
+    }
   </nav>
 
   <div class="user">

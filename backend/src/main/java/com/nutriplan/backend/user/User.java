@@ -2,6 +2,8 @@ package com.nutriplan.backend.user;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.ColumnDefault;
+
 import java.time.LocalDateTime;
 
 @Entity
@@ -22,6 +24,13 @@ public class User {
 
     @Column(nullable = false)
     private String password;
+
+    // ColumnDefault: users who existed before this column was added get USER, not ADMIN
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    @ColumnDefault("'USER'")
+    @Builder.Default
+    private Role role = Role.USER;
 
     // Health profile (filled after register)
     @Enumerated(EnumType.STRING)

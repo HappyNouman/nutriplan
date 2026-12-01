@@ -3,11 +3,13 @@
 export type Gender = 'MALE' | 'FEMALE';
 export type ActivityLevel = 'SEDENTARY' | 'LIGHT' | 'MODERATE' | 'ACTIVE' | 'VERY_ACTIVE';
 export type Goal = 'LOSE_WEIGHT' | 'MAINTAIN' | 'GAIN_MUSCLE';
+export type Role = 'USER' | 'ADMIN';
 
 export interface User {
   id: number;
   fullName: string;
   email: string;
+  role: Role;
   gender: Gender | null;
   age: number | null;
   heightCm: number | null;

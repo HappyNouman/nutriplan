@@ -32,6 +32,12 @@ public class Meal {
     private int carbsG;
     private int fatG;
 
+    /**
+     * Disabled meals are not used in NEW plans, but plans that already have them stay as they are.
+     * We disable instead of delete, because plan_items point to meals (deleting would break old plans).
+     */
+    private boolean disabled;
+
     /** What one serving is made of. Used to build the shopping list. */
     @OneToMany(mappedBy = "meal", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
