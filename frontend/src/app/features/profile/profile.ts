@@ -1,4 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
+import { t, TranslatePipe } from '../../core/i18n/translate';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ActivityLevel, Gender, Goal } from '../../core/auth/auth.models';
@@ -12,7 +13,7 @@ type NumberField = 'age' | 'heightCm' | 'weightKg';
 
 @Component({
   selector: 'app-profile',
-  imports: [ReactiveFormsModule, RouterLink, CalorieSummary],
+  imports: [ReactiveFormsModule, RouterLink, CalorieSummary, TranslatePipe],
   templateUrl: './profile.html',
   styleUrl: './profile.css',
 })
@@ -65,9 +66,9 @@ export class Profile implements OnInit {
   protected rangeError(name: NumberField): string {
     const c = this.form.controls[name];
     if (c.hasError('server')) return c.getError('server');
-    if (c.hasError('required')) return 'Required.';
-    const limits = { age: [15, 100, 'years'], heightCm: [100, 250, 'cm'], weightKg: [30, 300, 'kg'] }[name];
-    return `Must be between ${limits[0]} and ${limits[1]} ${limits[2]}.`;
+    if (c.hasError('required')) return t('profile.required');
+    const limits = { age: [15, 100, t('profile.years')], heightCm: [100, 250, 'cm'], weightKg: [30, 300, 'kg'] }[name];
+    return t('profile.range', { min: limits[0], max: limits[1], unit: limits[2] });
   }
 
   protected submit(): void {

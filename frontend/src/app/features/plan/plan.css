@@ -84,6 +84,7 @@ a.regen:hover {
 .day-head h2 {
   margin: 0;
   font-size: 1.1rem;
+  text-transform: capitalize; /* Czech day names are lowercase: "pondělí" → "Pondělí" */
 }
 
 .date {

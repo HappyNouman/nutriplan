@@ -1,4 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
+import { LanguageSwitcher } from '../../../core/i18n/language-switcher';
+import { TranslatePipe } from '../../../core/i18n/translate';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
@@ -6,7 +8,7 @@ import { errorMessage } from '../../../core/http-errors';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, LanguageSwitcher],
   templateUrl: './login.html',
   styleUrl: '../auth-page.css',
 })

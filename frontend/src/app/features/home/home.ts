@@ -1,4 +1,5 @@
 import { DecimalPipe } from '@angular/common';
+import { TranslatePipe } from '../../core/i18n/translate';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
@@ -11,7 +12,7 @@ import { ProfileService } from '../profile/profile.service';
 /** Dashboard: daily target and today's meals, or prompts for the next setup step. */
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, CalorieSummary, DecimalPipe],
+  imports: [RouterLink, CalorieSummary, DecimalPipe, TranslatePipe],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

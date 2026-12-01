@@ -1,3 +1,5 @@
+import { t } from '../../core/i18n/translate';
+
 // Mirrors the backend's PlanResponse.
 
 export type MealType = 'BREAKFAST' | 'LUNCH' | 'DINNER' | 'SNACK';
@@ -42,10 +44,10 @@ export interface MealPlan {
 }
 
 export const MEAL_TYPE_LABELS: Record<MealType, string> = {
-  BREAKFAST: 'Breakfast',
-  LUNCH: 'Lunch',
-  DINNER: 'Dinner',
-  SNACK: 'Snack',
+  BREAKFAST: t('mealType.breakfast'),
+  LUNCH: t('mealType.lunch'),
+  DINNER: t('mealType.dinner'),
+  SNACK: t('mealType.snack'),
 };
 
 /** Today's date as "yyyy-MM-dd" in the user's own time zone (to highlight today's card). */

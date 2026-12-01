@@ -1,23 +1,29 @@
 <main class="page">
   <header class="page-header head">
     <div>
-      <h1>Weekly meal plan</h1>
+      <h1>{{ 'plan.title' | t }}</h1>
       @if (plan(); as p) {
         <p>
-          Week of {{ p.weekStart | date: 'MMM d' }} · Target
-          <strong>{{ p.targetCalories | number }} kcal</strong> a day · Average
-          <strong>{{ weekAverage() | number }} kcal</strong>
+          {{
+            'plan.summary'
+              | t
+                : {
+                    date: (p.weekStart | date: ('format.shortDate' | t)),
+                    target: (p.targetCalories | number),
+                    average: (weekAverage() | number),
+                  }
+          }}
         </p>
       } @else {
-        <p>Seven days of balanced meals, matched to your calorie target.</p>
+        <p>{{ 'plan.subtitle' | t }}</p>
       }
     </div>
 
     @if (plan() && hasProfile()) {
       <div class="actions">
-        <a class="btn btn-ghost regen" routerLink="/shopping">🛒 Shopping list</a>
+        <a class="btn btn-ghost regen" routerLink="/shopping">{{ 'plan.shoppingList' | t }}</a>
         <button class="btn btn-ghost regen" type="button" (click)="generate()" [disabled]="generating()">
-          {{ generating() ? 'Generating…' : '↻ Regenerate' }}
+          {{ (generating() ? 'plan.generating' : 'plan.regenerate') | t }}
         </button>
       </div>
     }
@@ -28,24 +34,21 @@
   }
 
   @if (loading()) {
-    <p class="muted">Loading your plan…</p>
+    <p class="muted">{{ 'plan.loading' | t }}</p>
   } @else if (!hasProfile()) {
     <section class="panel empty">
       <span class="empty-icon">📋</span>
-      <h2>First, set up your health profile</h2>
-      <p class="muted">We need your calorie target before we can plan your meals.</p>
-      <a class="btn btn-primary cta" routerLink="/profile">Set up my profile</a>
+      <h2>{{ 'plan.noProfileTitle' | t }}</h2>
+      <p class="muted">{{ 'plan.noProfileText' | t }}</p>
+      <a class="btn btn-primary cta" routerLink="/profile">{{ 'home.setupCta' | t }}</a>
     </section>
   } @else if (!plan()) {
     <section class="panel empty">
       <span class="empty-icon">🥗</span>
-      <h2>Your week, planned in one click</h2>
-      <p class="muted">
-        We'll pick breakfast, lunch, dinner and a snack for every day, sized to your
-        <strong>{{ dailyCalories() | number }} kcal</strong> target.
-      </p>
+      <h2>{{ 'plan.emptyTitle' | t }}</h2>
+      <p class="muted">{{ 'plan.emptyText' | t: { kcal: (dailyCalories() | number) } }}</p>
       <button class="btn btn-primary cta" type="button" (click)="generate()" [disabled]="generating()">
-        {{ generating() ? 'Generating your plan…' : 'Generate my plan' }}
+        {{ (generating() ? 'plan.generatingPlan' : 'home.generatePlan') | t }}
       </button>
     </section>
   } @else {
@@ -55,17 +58,17 @@
           <header class="day-head">
             <div>
               <h2>{{ day.date | date: 'EEEE' }}</h2>
-              <span class="muted date">{{ day.date | date: 'MMM d' }}</span>
+              <span class="muted date">{{ day.date | date: ('format.shortDate' | t) }}</span>
             </div>
             @if (day.date === today) {
-              <span class="today-badge">Today</span>
+              <span class="today-badge">{{ 'plan.today' | t }}</span>
             }
           </header>
 
           <div class="day-total">
             <span><strong>{{ day.calories | number }}</strong> / {{ plan()!.targetCalories | number }} kcal</span>
             <div class="bar"><div class="fill" [style.width.%]="fillPercent(day)"></div></div>
-            <span class="macros muted">P {{ day.proteinG }}g · C {{ day.carbsG }}g · F {{ day.fatG }}g</span>
+            <span class="macros muted">{{ 'plan.macros' | t: { p: day.proteinG, c: day.carbsG, f: day.fatG } }}</span>
           </div>
 
           <ul class="meals">
@@ -74,7 +77,7 @@
                 <div class="meal-top">
                   <span class="type" [attr.data-type]="meal.mealType">{{ labels[meal.mealType] }}</span>
                   <button class="swap" type="button" (click)="swap(meal)" [disabled]="swappingId() === meal.itemId">
-                    {{ swappingId() === meal.itemId ? '…' : '↻ Swap' }}
+                    {{ swappingId() === meal.itemId ? '…' : ('plan.swap' | t) }}
                   </button>
                 </div>
                 <strong class="name">{{ meal.name }}</strong>

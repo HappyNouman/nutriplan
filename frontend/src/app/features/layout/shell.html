@@ -2,19 +2,20 @@
   <a class="logo" routerLink="/">Nutri<span>Plan</span></a>
 
   <nav>
-    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
-    <a routerLink="/plan" routerLinkActive="active">Meal plan</a>
-    <a routerLink="/shopping" routerLinkActive="active">Shopping list</a>
-    <a routerLink="/profile" routerLinkActive="active">Health profile</a>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'nav.dashboard' | t }}</a>
+    <a routerLink="/plan" routerLinkActive="active">{{ 'nav.plan' | t }}</a>
+    <a routerLink="/shopping" routerLinkActive="active">{{ 'nav.shopping' | t }}</a>
+    <a routerLink="/profile" routerLinkActive="active">{{ 'nav.profile' | t }}</a>
     @if (auth.isAdmin()) {
-      <a routerLink="/admin" routerLinkActive="active">Admin</a>
+      <a routerLink="/admin" routerLinkActive="active">{{ 'nav.admin' | t }}</a>
     }
   </nav>
 
   <div class="user">
+    <app-language-switcher />
     <span class="avatar">{{ initial() }}</span>
     <span class="name">{{ auth.user()?.fullName }}</span>
-    <button class="btn btn-ghost" type="button" (click)="auth.logout()">Log out</button>
+    <button class="btn btn-ghost" type="button" (click)="auth.logout()">{{ 'nav.logout' | t }}</button>
   </div>
 </header>
 

@@ -1,7 +1,7 @@
 <div class="target">
-  <span class="label">Daily target</span>
+  <span class="label">{{ 'summary.dailyTarget' | t }}</span>
   <span class="kcal">{{ profile().dailyCalories | number }}</span>
-  <span class="unit">kcal / day</span>
+  <span class="unit">{{ 'summary.perDay' | t }}</span>
 </div>
 
 <div class="macros">
@@ -15,7 +15,7 @@
       <div class="bar">
         <div class="fill" [style.width.%]="m.percent" [style.background]="m.color"></div>
       </div>
-      <span class="percent">{{ m.percent }}% of calories</span>
+      <span class="percent">{{ 'summary.ofCalories' | t: { percent: m.percent } }}</span>
     </div>
   }
 </div>
@@ -24,12 +24,12 @@
   <div class="stat">
     <span class="stat-value">{{ profile().bmr | number }}</span>
     <span class="stat-label">BMR</span>
-    <span class="stat-hint">Calories at rest</span>
+    <span class="stat-hint">{{ 'summary.bmrHint' | t }}</span>
   </div>
   <div class="stat">
     <span class="stat-value">{{ profile().tdee | number }}</span>
     <span class="stat-label">TDEE</span>
-    <span class="stat-hint">With your activity</span>
+    <span class="stat-hint">{{ 'summary.tdeeHint' | t }}</span>
   </div>
   <div class="stat">
     <span class="stat-value">{{ profile().bmi | number: '1.1-1' }}</span>

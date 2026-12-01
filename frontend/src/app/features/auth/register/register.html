@@ -1,18 +1,20 @@
 <div class="auth-page">
   <aside class="brand">
     <div class="logo">Nutri<span>Plan</span></div>
-    <h2>Eat well, without the planning headache.</h2>
+    <h2>{{ 'register.brandTitle' | t }}</h2>
     <ul>
-      <li>Tell us your goal: lose, maintain or gain</li>
-      <li>Get a balanced weekly plan</li>
-      <li>Track your progress on the dashboard</li>
+      <li>{{ 'register.brand1' | t }}</li>
+      <li>{{ 'register.brand2' | t }}</li>
+      <li>{{ 'register.brand3' | t }}</li>
     </ul>
   </aside>
 
   <main class="form-side">
+    <div class="lang"><app-language-switcher /></div>
+
     <div class="card">
-      <h1>Create your account</h1>
-      <p class="subtitle">It takes less than a minute.</p>
+      <h1>{{ 'register.title' | t }}</h1>
+      <p class="subtitle">{{ 'register.subtitle' | t }}</p>
 
       @if (error()) {
         <div class="alert" role="alert">{{ error() }}</div>
@@ -20,13 +22,13 @@
 
       <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
         <div class="field">
-          <label for="fullName">Full name</label>
+          <label for="fullName">{{ 'register.fullName' | t }}</label>
           <input
             id="fullName"
             type="text"
             formControlName="fullName"
             autocomplete="name"
-            placeholder="Your name"
+            [placeholder]="'register.fullNamePlaceholder' | t"
             [class.invalid]="invalid('fullName')"
           />
           @if (invalid('fullName')) {
@@ -34,16 +36,16 @@
               @if (form.controls.fullName.hasError('server')) {
                 {{ form.controls.fullName.getError('server') }}
               } @else if (form.controls.fullName.hasError('maxlength')) {
-                Name must be at most 100 characters.
+                {{ 'register.nameTooLong' | t }}
               } @else {
-                Full name is required.
+                {{ 'register.nameRequired' | t }}
               }
             </span>
           }
         </div>
 
         <div class="field">
-          <label for="email">Email</label>
+          <label for="email">{{ 'auth.email' | t }}</label>
           <input
             id="email"
             type="email"
@@ -57,22 +59,22 @@
               @if (form.controls.email.hasError('server')) {
                 {{ form.controls.email.getError('server') }}
               } @else if (form.controls.email.hasError('required')) {
-                Email is required.
+                {{ 'auth.emailRequired' | t }}
               } @else {
-                Please enter a valid email.
+                {{ 'auth.emailInvalid' | t }}
               }
             </span>
           }
         </div>
 
         <div class="field">
-          <label for="password">Password</label>
+          <label for="password">{{ 'auth.password' | t }}</label>
           <input
             id="password"
             type="password"
             formControlName="password"
             autocomplete="new-password"
-            placeholder="At least 8 characters"
+            [placeholder]="'register.passwordPlaceholder' | t"
             [class.invalid]="invalid('password')"
           />
           @if (invalid('password')) {
@@ -80,43 +82,45 @@
               @if (form.controls.password.hasError('server')) {
                 {{ form.controls.password.getError('server') }}
               } @else if (form.controls.password.hasError('required')) {
-                Password is required.
+                {{ 'auth.passwordRequired' | t }}
               } @else if (form.controls.password.hasError('minlength')) {
-                Password must be at least 8 characters.
+                {{ 'register.passwordTooShort' | t }}
               } @else {
-                Password must be at most 72 characters.
+                {{ 'register.passwordTooLong' | t }}
               }
             </span>
           }
         </div>
 
         <div class="field">
-          <label for="confirmPassword">Confirm password</label>
+          <label for="confirmPassword">{{ 'register.confirmPassword' | t }}</label>
           <input
             id="confirmPassword"
             type="password"
             formControlName="confirmPassword"
             autocomplete="new-password"
-            placeholder="Repeat your password"
+            [placeholder]="'register.confirmPlaceholder' | t"
             [class.invalid]="invalid('confirmPassword')"
           />
           @if (invalid('confirmPassword')) {
             <span class="field-error">
               @if (form.controls.confirmPassword.hasError('required')) {
-                Please confirm your password.
+                {{ 'register.confirmRequired' | t }}
               } @else {
-                Passwords do not match.
+                {{ 'register.mismatch' | t }}
               }
             </span>
           }
         </div>
 
         <button class="btn btn-primary" type="submit" [disabled]="loading()">
-          {{ loading() ? 'Creating account…' : 'Create account' }}
+          {{ (loading() ? 'register.submitting' : 'register.submit') | t }}
         </button>
       </form>
 
-      <p class="switch">Already have an account? <a routerLink="/login">Log in</a></p>
+      <p class="switch">
+        {{ 'register.haveAccount' | t }} <a routerLink="/login">{{ 'register.login' | t }}</a>
+      </p>
     </div>
   </main>
 </div>

@@ -1,4 +1,5 @@
 import { ActivityLevel, Gender, Goal } from '../../core/auth/auth.models';
+import { t } from '../../core/i18n/translate';
 
 /** Mirrors the backend's HealthProfileRequest. */
 export interface HealthProfileRequest {
@@ -30,15 +31,15 @@ export interface HealthProfile {
 
 /** Labels shown in the form, in the order they appear. */
 export const ACTIVITY_OPTIONS: { value: ActivityLevel; label: string; hint: string }[] = [
-  { value: 'SEDENTARY', label: 'Sedentary', hint: 'Little or no exercise' },
-  { value: 'LIGHT', label: 'Lightly active', hint: 'Exercise 1–3 days a week' },
-  { value: 'MODERATE', label: 'Moderately active', hint: 'Exercise 3–5 days a week' },
-  { value: 'ACTIVE', label: 'Very active', hint: 'Exercise 6–7 days a week' },
-  { value: 'VERY_ACTIVE', label: 'Extra active', hint: 'Hard training or a physical job' },
+  { value: 'SEDENTARY', label: t('activity.sedentary'), hint: t('activity.sedentaryHint') },
+  { value: 'LIGHT', label: t('activity.light'), hint: t('activity.lightHint') },
+  { value: 'MODERATE', label: t('activity.moderate'), hint: t('activity.moderateHint') },
+  { value: 'ACTIVE', label: t('activity.active'), hint: t('activity.activeHint') },
+  { value: 'VERY_ACTIVE', label: t('activity.veryActive'), hint: t('activity.veryActiveHint') },
 ];
 
 export const GOAL_OPTIONS: { value: Goal; label: string; hint: string; icon: string }[] = [
-  { value: 'LOSE_WEIGHT', label: 'Lose weight', hint: '−500 kcal a day', icon: '🔥' },
-  { value: 'MAINTAIN', label: 'Stay healthy', hint: 'Keep my weight', icon: '⚖️' },
-  { value: 'GAIN_MUSCLE', label: 'Build muscle', hint: '+300 kcal a day', icon: '💪' },
+  { value: 'LOSE_WEIGHT', label: t('goal.lose'), hint: t('goal.loseHint'), icon: '🔥' },
+  { value: 'MAINTAIN', label: t('goal.maintain'), hint: t('goal.maintainHint'), icon: '⚖️' },
+  { value: 'GAIN_MUSCLE', label: t('goal.gain'), hint: t('goal.gainHint'), icon: '💪' },
 ];

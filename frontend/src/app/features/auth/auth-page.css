@@ -63,6 +63,14 @@
   display: grid;
   place-items: center;
   padding: 40px 24px;
+  position: relative;
+}
+
+/* Language buttons in the top-right corner */
+.lang {
+  position: absolute;
+  top: 16px;
+  right: 16px;
 }
 
 .card {

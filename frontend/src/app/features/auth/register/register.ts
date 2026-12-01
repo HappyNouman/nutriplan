@@ -1,4 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
+import { LanguageSwitcher } from '../../../core/i18n/language-switcher';
+import { TranslatePipe } from '../../../core/i18n/translate';
 import {
   AbstractControl,
   NonNullableFormBuilder,
@@ -21,7 +23,7 @@ function passwordsMatch(group: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-register',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, LanguageSwitcher],
   templateUrl: './register.html',
   styleUrl: '../auth-page.css',
 })

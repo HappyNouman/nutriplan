@@ -1,18 +1,20 @@
 <div class="auth-page">
   <aside class="brand">
     <div class="logo">Nutri<span>Plan</span></div>
-    <h2>Your smart weekly meal planner.</h2>
+    <h2>{{ 'login.brandTitle' | t }}</h2>
     <ul>
-      <li>Personal calorie &amp; macro targets</li>
-      <li>A full week of meals in one click</li>
-      <li>Shopping list generated for you</li>
+      <li>{{ 'login.brand1' | t }}</li>
+      <li>{{ 'login.brand2' | t }}</li>
+      <li>{{ 'login.brand3' | t }}</li>
     </ul>
   </aside>
 
   <main class="form-side">
+    <div class="lang"><app-language-switcher /></div>
+
     <div class="card">
-      <h1>Welcome back</h1>
-      <p class="subtitle">Log in to continue your plan.</p>
+      <h1>{{ 'login.title' | t }}</h1>
+      <p class="subtitle">{{ 'login.subtitle' | t }}</p>
 
       @if (error()) {
         <div class="alert" role="alert">{{ error() }}</div>
@@ -20,7 +22,7 @@
 
       <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
         <div class="field">
-          <label for="email">Email</label>
+          <label for="email">{{ 'auth.email' | t }}</label>
           <input
             id="email"
             type="email"
@@ -32,35 +34,37 @@
           @if (invalid('email')) {
             <span class="field-error">
               @if (form.controls.email.hasError('required')) {
-                Email is required.
+                {{ 'auth.emailRequired' | t }}
               } @else {
-                Please enter a valid email.
+                {{ 'auth.emailInvalid' | t }}
               }
             </span>
           }
         </div>
 
         <div class="field">
-          <label for="password">Password</label>
+          <label for="password">{{ 'auth.password' | t }}</label>
           <input
             id="password"
             type="password"
             formControlName="password"
             autocomplete="current-password"
-            placeholder="Your password"
+            [placeholder]="'login.passwordPlaceholder' | t"
             [class.invalid]="invalid('password')"
           />
           @if (invalid('password')) {
-            <span class="field-error">Password is required.</span>
+            <span class="field-error">{{ 'auth.passwordRequired' | t }}</span>
           }
         </div>
 
         <button class="btn btn-primary" type="submit" [disabled]="loading()">
-          {{ loading() ? 'Logging in…' : 'Log in' }}
+          {{ (loading() ? 'login.submitting' : 'login.submit') | t }}
         </button>
       </form>
 
-      <p class="switch">New to NutriPlan? <a routerLink="/register">Create an account</a></p>
+      <p class="switch">
+        {{ 'login.newHere' | t }} <a routerLink="/register">{{ 'login.createAccount' | t }}</a>
+      </p>
     </div>
   </main>
 </div>

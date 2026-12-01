@@ -1,4 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
+import { t, TranslatePipe } from '../../core/i18n/translate';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { errorMessage } from '../../core/http-errors';
 import { MEAL_TYPE_LABELS, MealType } from '../plan/plan.models';
@@ -7,7 +8,7 @@ import { AdminService } from './admin.service';
 
 @Component({
   selector: 'app-admin',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TranslatePipe],
   templateUrl: './admin.html',
   styleUrl: './admin.css',
 })
@@ -83,7 +84,7 @@ export class Admin implements OnInit {
     this.message.set(null);
     call.subscribe({
       next: (meal) => {
-        this.message.set(editing ? `"${meal.name}" was updated.` : `"${meal.name}" was added.`);
+        this.message.set(t(editing ? 'admin.updated' : 'admin.added', { name: meal.name }));
         this.saving.set(false);
         this.cancelEdit();
         this.load();
@@ -102,7 +103,7 @@ export class Admin implements OnInit {
     this.message.set(null);
     call.subscribe({
       next: () => {
-        this.message.set(`"${meal.name}" was ${disabled ? 'disabled' : 'enabled'}.`);
+        this.message.set(t(disabled ? 'admin.disabledMsg' : 'admin.enabledMsg', { name: meal.name }));
         this.load();
       },
       error: (err) => this.error.set(errorMessage(err)),

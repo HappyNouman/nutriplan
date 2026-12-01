@@ -1,4 +1,5 @@
 import { DatePipe } from '@angular/common';
+import { TranslatePipe } from '../../core/i18n/translate';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { errorMessage } from '../../core/http-errors';
@@ -7,7 +8,7 @@ import { ShoppingService } from './shopping.service';
 
 @Component({
   selector: 'app-shopping',
-  imports: [RouterLink, DatePipe],
+  imports: [RouterLink, DatePipe, TranslatePipe],
   templateUrl: './shopping.html',
   styleUrl: './shopping.css',
 })

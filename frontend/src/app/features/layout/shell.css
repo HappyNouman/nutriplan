@@ -54,6 +54,7 @@ nav a.active {
   display: flex;
   align-items: center;
   gap: 12px;
+  white-space: nowrap; /* Czech texts are longer: keep the name and "Log out" on one line */
 }
 
 .avatar {

@@ -1,3 +1,5 @@
+import { t } from '../../core/i18n/translate';
+
 // Mirrors the backend's ShoppingListResponse.
 
 export type IngredientCategory = 'PRODUCE' | 'PROTEIN' | 'DAIRY' | 'GRAINS' | 'PANTRY';
@@ -25,11 +27,11 @@ export interface ShoppingList {
 }
 
 export const CATEGORY_LABELS: Record<IngredientCategory, string> = {
-  PRODUCE: 'Fruit & vegetables',
-  PROTEIN: 'Meat, fish & eggs',
-  DAIRY: 'Dairy',
-  GRAINS: 'Bread & grains',
-  PANTRY: 'Pantry',
+  PRODUCE: t('category.produce'),
+  PROTEIN: t('category.protein'),
+  DAIRY: t('category.dairy'),
+  GRAINS: t('category.grains'),
+  PANTRY: t('category.pantry'),
 };
 
 /** Shown after the number: "750 g", "330 ml", "14" (pieces need no unit). */

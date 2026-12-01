@@ -1,10 +1,10 @@
 <main class="page">
   <header class="page-header">
-    <h1>Shopping list</h1>
+    <h1>{{ 'shopping.title' | t }}</h1>
     @if (list(); as l) {
-      <p>Everything you need for the week of {{ l.weekStart | date: 'MMM d' }}, in one list.</p>
+      <p>{{ 'shopping.subtitleWeek' | t: { date: (l.weekStart | date: ('format.shortDate' | t)) } }}</p>
     } @else {
-      <p>Everything you need for your weekly plan, in one list.</p>
+      <p>{{ 'shopping.subtitle' | t }}</p>
     }
   </header>
 
@@ -13,19 +13,17 @@
   }
 
   @if (loading()) {
-    <p class="muted">Loading your shopping list…</p>
+    <p class="muted">{{ 'shopping.loading' | t }}</p>
   } @else if (!list()) {
     <section class="panel empty">
       <span class="empty-icon">🛒</span>
-      <h2>No meal plan this week yet</h2>
-      <p class="muted">Your shopping list is made from your weekly meal plan. Generate one first.</p>
-      <a class="btn btn-primary cta" routerLink="/plan">Go to my meal plan</a>
+      <h2>{{ 'shopping.noPlanTitle' | t }}</h2>
+      <p class="muted">{{ 'shopping.noPlanText' | t }}</p>
+      <a class="btn btn-primary cta" routerLink="/plan">{{ 'shopping.goToPlan' | t }}</a>
     </section>
   } @else {
     <section class="panel progress-panel">
-      <p>
-        <strong>{{ list()!.checkedItems }}</strong> of {{ list()!.totalItems }} items in your basket
-      </p>
+      <p>{{ 'shopping.progress' | t: { checked: list()!.checkedItems, total: list()!.totalItems } }}</p>
       <div class="bar"><div class="fill" [style.width.%]="progress()"></div></div>
     </section>
 

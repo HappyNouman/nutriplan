@@ -1,4 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
+import { LanguageSwitcher } from '../../core/i18n/language-switcher';
+import { TranslatePipe } from '../../core/i18n/translate';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 
@@ -8,7 +10,7 @@ import { AuthService } from '../../core/auth/auth.service';
  */
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, TranslatePipe, LanguageSwitcher],
   templateUrl: './shell.html',
   styleUrl: './shell.css',
 })

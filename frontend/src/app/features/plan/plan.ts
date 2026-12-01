@@ -1,4 +1,5 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
+import { t, TranslatePipe } from '../../core/i18n/translate';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
@@ -8,7 +9,7 @@ import { PlanService } from './plan.service';
 
 @Component({
   selector: 'app-plan',
-  imports: [RouterLink, DatePipe, DecimalPipe],
+  imports: [RouterLink, DatePipe, DecimalPipe, TranslatePipe],
   templateUrl: './plan.html',
   styleUrl: './plan.css',
 })
@@ -87,6 +88,6 @@ export class Plan implements OnInit {
   }
 
   protected servingsLabel(servings: number): string {
-    return servings === 1 ? '1 serving' : `${servings} servings`;
+    return servings === 1 ? t('plan.oneServing') : t('plan.servings', { count: servings });
   }
 }

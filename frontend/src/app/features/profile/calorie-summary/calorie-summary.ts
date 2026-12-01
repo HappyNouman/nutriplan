@@ -1,5 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
+import { t, TranslatePipe } from '../../../core/i18n/translate';
 import { HealthProfile } from '../profile.models';
 
 /**
@@ -8,7 +9,7 @@ import { HealthProfile } from '../profile.models';
  */
 @Component({
   selector: 'app-calorie-summary',
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, TranslatePipe],
   templateUrl: './calorie-summary.html',
   styleUrl: './calorie-summary.css',
 })
@@ -25,17 +26,17 @@ export class CalorieSummary {
       color,
     });
     return [
-      macro('Protein', p.proteinG, 4, '#16a34a'),
-      macro('Carbs', p.carbsG, 4, '#f59e0b'),
-      macro('Fat', p.fatG, 9, '#3b82f6'),
+      macro(t('macro.protein'), p.proteinG, 4, '#16a34a'),
+      macro(t('macro.carbs'), p.carbsG, 4, '#f59e0b'),
+      macro(t('macro.fat'), p.fatG, 9, '#3b82f6'),
     ];
   });
 
   protected readonly bmiCategory = computed(() => {
     const bmi = this.profile().bmi ?? 0;
-    if (bmi < 18.5) return 'Underweight';
-    if (bmi < 25) return 'Healthy';
-    if (bmi < 30) return 'Overweight';
-    return 'Obese';
+    if (bmi < 18.5) return t('bmi.under');
+    if (bmi < 25) return t('bmi.healthy');
+    if (bmi < 30) return t('bmi.over');
+    return t('bmi.obese');
   });
 }

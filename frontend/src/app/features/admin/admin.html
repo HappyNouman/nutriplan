@@ -1,7 +1,7 @@
 <main class="page">
   <header class="page-header">
-    <h1>Manage meals</h1>
-    <p>Add new meals, edit them, or disable meals so they are not used in new plans.</p>
+    <h1>{{ 'admin.title' | t }}</h1>
+    <p>{{ 'admin.subtitle' | t }}</p>
   </header>
 
   @if (error()) {
@@ -13,90 +13,96 @@
 
   <!-- Add / edit form -->
   <form class="panel meal-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
-    <h2>{{ editing() ? 'Edit "' + editing()!.name + '"' : 'Add a meal' }}</h2>
+    <h2>
+      @if (editing(); as meal) {
+        {{ 'admin.editTitle' | t: { name: meal.name } }}
+      } @else {
+        {{ 'admin.addTitle' | t }}
+      }
+    </h2>
 
     <div class="row">
       <div class="field grow">
-        <label for="name">Name</label>
+        <label for="name">{{ 'admin.name' | t }}</label>
         <input id="name" formControlName="name" [class.invalid]="invalid('name')" />
         @if (invalid('name')) {
-          <span class="field-error">Required (max 100 characters).</span>
+          <span class="field-error">{{ 'admin.nameError' | t }}</span>
         }
       </div>
 
       <div class="field">
-        <label for="mealType">Type</label>
+        <label for="mealType">{{ 'admin.type' | t }}</label>
         <select id="mealType" formControlName="mealType" [class.invalid]="invalid('mealType')">
-          <option [ngValue]="null" disabled>Choose…</option>
+          <option [ngValue]="null" disabled>{{ 'admin.choose' | t }}</option>
           @for (type of mealTypes; track type) {
             <option [ngValue]="type">{{ typeLabels[type] }}</option>
           }
         </select>
         @if (invalid('mealType')) {
-          <span class="field-error">Choose a type.</span>
+          <span class="field-error">{{ 'admin.typeError' | t }}</span>
         }
       </div>
     </div>
 
     <div class="field">
-      <label for="description">Description</label>
+      <label for="description">{{ 'admin.description' | t }}</label>
       <textarea id="description" formControlName="description" rows="2"></textarea>
     </div>
 
     <div class="row numbers">
       <div class="field">
-        <label for="calories">Calories</label>
+        <label for="calories">{{ 'admin.calories' | t }}</label>
         <input id="calories" type="number" formControlName="calories" [class.invalid]="invalid('calories')" />
         @if (invalid('calories')) {
-          <span class="field-error">50 to 1500.</span>
+          <span class="field-error">{{ 'admin.between' | t: { min: 50, max: 1500 } }}</span>
         }
       </div>
       <div class="field">
-        <label for="proteinG">Protein (g)</label>
+        <label for="proteinG">{{ 'admin.protein' | t }}</label>
         <input id="proteinG" type="number" formControlName="proteinG" [class.invalid]="invalid('proteinG')" />
         @if (invalid('proteinG')) {
-          <span class="field-error">0 to 200.</span>
+          <span class="field-error">{{ 'admin.between' | t: { min: 0, max: 200 } }}</span>
         }
       </div>
       <div class="field">
-        <label for="carbsG">Carbs (g)</label>
+        <label for="carbsG">{{ 'admin.carbs' | t }}</label>
         <input id="carbsG" type="number" formControlName="carbsG" [class.invalid]="invalid('carbsG')" />
         @if (invalid('carbsG')) {
-          <span class="field-error">0 to 300.</span>
+          <span class="field-error">{{ 'admin.between' | t: { min: 0, max: 300 } }}</span>
         }
       </div>
       <div class="field">
-        <label for="fatG">Fat (g)</label>
+        <label for="fatG">{{ 'admin.fat' | t }}</label>
         <input id="fatG" type="number" formControlName="fatG" [class.invalid]="invalid('fatG')" />
         @if (invalid('fatG')) {
-          <span class="field-error">0 to 150.</span>
+          <span class="field-error">{{ 'admin.between' | t: { min: 0, max: 150 } }}</span>
         }
       </div>
     </div>
 
     <div class="buttons">
       <button class="btn btn-primary" type="submit" [disabled]="saving()">
-        {{ saving() ? 'Saving…' : editing() ? 'Save changes' : 'Add meal' }}
+        {{ (saving() ? 'admin.saving' : editing() ? 'admin.saveChanges' : 'admin.add') | t }}
       </button>
       @if (editing()) {
-        <button class="btn btn-ghost" type="button" (click)="cancelEdit()">Cancel</button>
+        <button class="btn btn-ghost" type="button" (click)="cancelEdit()">{{ 'admin.cancel' | t }}</button>
       }
     </div>
   </form>
 
   <!-- All meals -->
   @if (loading()) {
-    <p class="muted">Loading meals…</p>
+    <p class="muted">{{ 'admin.loading' | t }}</p>
   } @else {
     <section class="panel table-panel">
       <table>
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Type</th>
-            <th>Calories</th>
-            <th>P / C / F (g)</th>
-            <th>Status</th>
+            <th>{{ 'admin.name' | t }}</th>
+            <th>{{ 'admin.type' | t }}</th>
+            <th>{{ 'admin.calories' | t }}</th>
+            <th>{{ 'admin.colMacros' | t }}</th>
+            <th>{{ 'admin.colStatus' | t }}</th>
             <th></th>
           </tr>
         </thead>
@@ -108,14 +114,16 @@
               <td>{{ meal.calories }}</td>
               <td>{{ meal.proteinG }} / {{ meal.carbsG }} / {{ meal.fatG }}</td>
               <td>
-                <span class="badge" [class.badge-off]="meal.disabled">{{ meal.disabled ? 'Disabled' : 'Active' }}</span>
+                <span class="badge" [class.badge-off]="meal.disabled">
+                  {{ (meal.disabled ? 'admin.disabled' : 'admin.active') | t }}
+                </span>
               </td>
               <td class="actions">
-                <button class="link" type="button" (click)="edit(meal)">Edit</button>
+                <button class="link" type="button" (click)="edit(meal)">{{ 'admin.edit' | t }}</button>
                 @if (meal.disabled) {
-                  <button class="link" type="button" (click)="setDisabled(meal, false)">Enable</button>
+                  <button class="link" type="button" (click)="setDisabled(meal, false)">{{ 'admin.enable' | t }}</button>
                 } @else {
-                  <button class="link danger" type="button" (click)="setDisabled(meal, true)">Disable</button>
+                  <button class="link danger" type="button" (click)="setDisabled(meal, true)">{{ 'admin.disable' | t }}</button>
                 }
               </td>
             </tr>

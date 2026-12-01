@@ -1,21 +1,21 @@
 <main class="page">
   <header class="page-header">
-    <h1>Hi {{ firstName() }} 👋</h1>
+    <h1>{{ 'home.hi' | t: { name: firstName() } }}</h1>
     @if (profile()?.complete) {
-      <p>Here's your plan for today. Goal: <strong>{{ goalLabel() }}</strong></p>
+      <p>{{ 'home.todayGoal' | t }} <strong>{{ goalLabel() }}</strong></p>
     } @else {
-      <p>Welcome to NutriPlan. Let's get you set up.</p>
+      <p>{{ 'home.welcome' | t }}</p>
     }
   </header>
 
   @if (loading()) {
-    <p class="muted">Loading…</p>
+    <p class="muted">{{ 'common.loading' | t }}</p>
   } @else if (profile()?.complete) {
     <section class="grid">
       <article class="panel">
         <div class="panel-head">
-          <h2>Your daily needs</h2>
-          <a routerLink="/profile">Edit profile</a>
+          <h2>{{ 'home.dailyNeeds' | t }}</h2>
+          <a routerLink="/profile">{{ 'home.editProfile' | t }}</a>
         </div>
         <app-calorie-summary [profile]="profile()!" />
       </article>
@@ -23,8 +23,8 @@
       @if (today(); as day) {
         <article class="panel">
           <div class="panel-head">
-            <h2>Today's meals</h2>
-            <a routerLink="/plan">Full week →</a>
+            <h2>{{ 'home.todaysMeals' | t }}</h2>
+            <a routerLink="/plan">{{ 'home.fullWeek' | t }}</a>
           </div>
           <ul class="today-meals">
             @for (meal of day.meals; track meal.mealType) {
@@ -36,22 +36,21 @@
             }
           </ul>
           <p class="day-sum">
-            Total <strong>{{ day.calories | number }}</strong> of {{ profile()!.dailyCalories | number }} kcal
+            {{ 'home.dayTotal' | t: { eaten: (day.calories | number), target: (profile()!.dailyCalories | number) } }}
           </p>
         </article>
       } @else {
         <article class="panel next">
-          <h2>This week's meal plan</h2>
+          <h2>{{ 'home.weekPlan' | t }}</h2>
           <p class="muted">
             @if (hasPlan()) {
-              Your plan is ready. Open it to see every day of the week.
+              {{ 'home.planReady' | t }}
             } @else {
-              Get a full week of meals that matches your
-              <strong>{{ profile()!.dailyCalories | number }} kcal</strong> target, in one click.
+              {{ 'home.planCta' | t: { kcal: (profile()!.dailyCalories | number) } }}
             }
           </p>
           <a class="btn btn-primary cta" routerLink="/plan">
-            {{ hasPlan() ? 'View my plan' : 'Generate my plan' }}
+            {{ (hasPlan() ? 'home.viewPlan' : 'home.generatePlan') | t }}
           </a>
         </article>
       }
@@ -60,12 +59,9 @@
     <section class="panel setup">
       <span class="setup-icon">🥗</span>
       <div>
-        <h2>Set up your health profile</h2>
-        <p class="muted">
-          Enter your age, height, weight, activity and goal. We'll calculate your daily calories and
-          macros in seconds.
-        </p>
-        <a class="btn btn-primary cta" routerLink="/profile">Set up my profile</a>
+        <h2>{{ 'home.setupTitle' | t }}</h2>
+        <p class="muted">{{ 'home.setupText' | t }}</p>
+        <a class="btn btn-primary cta" routerLink="/profile">{{ 'home.setupCta' | t }}</a>
       </div>
     </section>
   }

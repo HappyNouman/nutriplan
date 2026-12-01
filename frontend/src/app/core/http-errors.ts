@@ -1,4 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
+import { t } from './i18n/translate';
 
 /**
  * The backend returns errors as "problem details", e.g.
@@ -14,14 +15,14 @@ interface ProblemDetail {
 export function errorMessage(err: unknown): string {
   if (err instanceof HttpErrorResponse) {
     if (err.status === 0) {
-      return 'Cannot reach the server. Is the backend running?';
+      return t('error.server');
     }
     const body = err.error as ProblemDetail | null;
     if (body?.detail) {
       return body.detail;
     }
   }
-  return 'Something went wrong. Please try again.';
+  return t('error.generic');
 }
 
 /** Per-field validation errors from a 400 response, e.g. { email: "must be a well-formed email address" }. */
