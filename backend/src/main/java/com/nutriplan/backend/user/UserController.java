@@ -22,6 +22,6 @@ public class UserController {
     public UserResponse me(@AuthenticationPrincipal Jwt jwt) {
         return userRepository.findByEmail(jwt.getSubject())
                 .map(UserResponse::from)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "error.user.notFound"));
     }
 }

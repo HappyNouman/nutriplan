@@ -31,8 +31,7 @@ public class PlanService {
     public PlanResponse generate(String email) {
         User user = findUser(email);
         if (user.getDailyCalories() == null) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "Please complete your health profile first, so we know your calorie target");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "error.profile.incomplete");
         }
 
         LocalDate weekStart = currentWeekStart();
@@ -54,7 +53,7 @@ public class PlanService {
     @Transactional
     public PlanResponse swapMeal(String email, Long itemId) {
         MealPlan plan = findCurrentPlan(email)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Generate a meal plan first"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "error.plan.missing"));
 
         // Look for the item in THIS user's plan only, so nobody can swap someone else's meal
         PlanItem item = null;
@@ -64,7 +63,7 @@ public class PlanService {
             }
         }
         if (item == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "This meal is not in your current plan");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "error.plan.mealNotInPlan");
         }
 
         // Keep about the same calories as the meal we are replacing
@@ -94,6 +93,6 @@ public class PlanService {
 
     private User findUser(String email) {
         return userRepository.findByEmail(email)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "error.user.notFound"));
     }
 }

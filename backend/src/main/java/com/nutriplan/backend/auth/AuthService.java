@@ -31,7 +31,7 @@ public class AuthService {
     public AuthResponse register(RegisterRequest request) {
         String email = request.email().trim().toLowerCase();
         if (userRepository.existsByEmail(email)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Email is already registered");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "error.email.taken");
         }
         User user = User.builder()
                 .fullName(request.fullName().trim())
@@ -49,7 +49,7 @@ public class AuthService {
         User user = userRepository.findByEmail(email)
                 .filter(u -> passwordEncoder.matches(request.password(), u.getPassword()))
                 // Same message for "no such user" and "wrong password", so attackers can't probe which emails exist
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "error.login.invalid"));
         makeAdminIfConfigured(user);
         return toResponse(user);
     }

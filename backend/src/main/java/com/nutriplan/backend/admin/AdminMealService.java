@@ -39,7 +39,7 @@ public class AdminMealService {
     @Transactional
     public AdminMealResponse create(MealRequest request) {
         if (mealRepository.existsByName(request.name().trim())) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "A meal with this name already exists");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "error.meal.nameTaken");
         }
         Meal meal = new Meal();
         copyFields(request, meal);
@@ -53,7 +53,7 @@ public class AdminMealService {
         String newName = request.name().trim();
         // Renaming to the name of ANOTHER meal is not allowed (names are unique)
         if (!newName.equals(meal.getName()) && mealRepository.existsByName(newName)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "A meal with this name already exists");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "error.meal.nameTaken");
         }
         copyFields(request, meal);
         return AdminMealResponse.from(meal);  // no save() needed: Hibernate saves the changes
@@ -71,8 +71,7 @@ public class AdminMealService {
             }
         }
         if (!meal.isDisabled() && active <= MIN_ACTIVE_PER_TYPE) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "Keep at least " + MIN_ACTIVE_PER_TYPE + " active meals of this type");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "error.meal.keepActive");
         }
 
         meal.setDisabled(true);
@@ -88,7 +87,7 @@ public class AdminMealService {
 
     private Meal findMeal(Long id) {
         return mealRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Meal not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "error.meal.notFound"));
     }
 
     private static void copyFields(MealRequest request, Meal meal) {

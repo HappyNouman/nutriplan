@@ -29,7 +29,7 @@ public class ShoppingListService {
     public void setChecked(String email, String key, boolean checked) {
         MealPlan plan = planService.findCurrentPlan(email)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
-                        "Generate a meal plan first"));
+                        "error.plan.missing"));
 
         // Only allow keys that are really on this week's list
         boolean onTheList = false;
@@ -39,7 +39,7 @@ public class ShoppingListService {
             }
         }
         if (!onTheList) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "This item is not on this week's list");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "error.shopping.itemNotOnList");
         }
 
         if (checked) {

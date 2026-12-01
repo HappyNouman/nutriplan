@@ -182,6 +182,50 @@ class ApiIntegrationTest {
                 .andExpect(status().isNotFound());
     }
 
+    // ---------- Error messages in the user's language ----------
+
+    @Test
+    void errorMessagesAreInCzechWhenTheAppAsksForCzech() throws Exception {
+        register("czech@test.com");
+
+        mockMvc.perform(post("/api/auth/register").header("Accept-Language", "cs")
+                        .contentType(APPLICATION_JSON).content(registerBody("czech@test.com")))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.detail").value("Tento e-mail je už zaregistrovaný"));
+    }
+
+    @Test
+    void validationMessagesAreInCzechToo() throws Exception {
+        String body = """
+                {"fullName": "Test User", "email": "short-cs@test.com", "password": "123"}
+                """;
+        mockMvc.perform(post("/api/auth/register").header("Accept-Language", "cs")
+                        .contentType(APPLICATION_JSON).content(body))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("Zkontrolujte prosím označená pole."))
+                .andExpect(jsonPath("$.errors.password").value("musí mít 8 až 72 znaků"));
+    }
+
+    @Test
+    void errorMessagesAreInEnglishByDefault() throws Exception {
+        String wrong = """
+                {"email": "nobody@test.com", "password": "password123"}
+                """;
+        mockMvc.perform(post("/api/auth/login").contentType(APPLICATION_JSON).content(wrong))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.detail").value("Invalid email or password"));
+    }
+
+    // ---------- Swagger ----------
+
+    @Test
+    void swaggerApiDescriptionIsOpenWithoutLogin() throws Exception {
+        mockMvc.perform(get("/v3/api-docs"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.info.title").value("NutriPlan API"))
+                .andExpect(jsonPath("$.paths['/api/auth/login']").exists());
+    }
+
     // ---------- Helpers ----------
 
     private static String registerBody(String email) {
