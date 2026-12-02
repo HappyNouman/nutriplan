@@ -33,9 +33,29 @@ Some screenshots:
 | Czech version | Swagger |
 | ![Czech](docs/images/plan-cs.jpg) | ![Swagger](docs/images/swagger.jpg) |
 
+## Trying it quickly (no MySQL needed)
+
+If you just want to try the app, you can start the backend in demo mode. It uses an in-memory
+database instead of MySQL, so you don't need to install anything except Java and Node.js,
+and you don't need any settings file.
+
+```bash
+cd backend
+./mvnw spring-boot:run -Dspring-boot.run.profiles=demo
+```
+
+Then start the frontend as described below. Two accounts are ready:
+
+| Email | Password | |
+|---|---|---|
+| `user@nutriplan.demo` | `demo1234` | normal user, profile already filled in |
+| `admin@nutriplan.demo` | `demo1234` | admin |
+
+Everything is kept in memory, so it's gone when you stop the backend.
+
 ## How to run it
 
-You need Java 21, Node.js 24 and MySQL 8 running on `localhost:3306`.
+For the normal setup you need Java 21, Node.js 24 and MySQL 8 running on `localhost:3306`.
 
 The passwords and the JWT secret are not in the repo. Before the first start, create
 `backend/src/main/resources/application-local.properties` with:
@@ -78,9 +98,9 @@ cd backend
 ./mvnw test
 ```
 
-There are 55 backend tests. 38 of them are unit tests for the calorie calculation, the plan
-generator and the shopping list. The other 17 start the whole app and send real HTTP requests
-(register, login, the full flow, and the security checks). They run against an in-memory H2
+There are 57 backend tests. 38 of them are unit tests for the calorie calculation, the plan
+generator and the shopping list. The other 19 start the whole app and send real HTTP requests
+(register, login, the full flow, the security checks, and demo mode). They run against an in-memory H2
 database, so running them doesn't touch the real data.
 
 ## API
