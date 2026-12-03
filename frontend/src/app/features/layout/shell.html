@@ -5,6 +5,8 @@
     <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'nav.dashboard' | t }}</a>
     <a routerLink="/plan" routerLinkActive="active">{{ 'nav.plan' | t }}</a>
     <a routerLink="/shopping" routerLinkActive="active">{{ 'nav.shopping' | t }}</a>
+    <a routerLink="/progress" routerLinkActive="active">{{ 'nav.progress' | t }}</a>
+    <a routerLink="/reminders" routerLinkActive="active">{{ 'nav.reminders' | t }}</a>
     <a routerLink="/profile" routerLinkActive="active">{{ 'nav.profile' | t }}</a>
     @if (auth.isAdmin()) {
       <a routerLink="/admin" routerLinkActive="active">{{ 'nav.admin' | t }}</a>
@@ -18,5 +20,12 @@
     <button class="btn btn-ghost" type="button" (click)="auth.logout()">{{ 'nav.logout' | t }}</button>
   </div>
 </header>
+
+@if (reminders.message(); as text) {
+  <div class="reminder-banner" role="status">
+    <span>🔔 {{ text }}</span>
+    <button class="btn btn-ghost" type="button" (click)="reminders.message.set(null)">{{ 'reminder.close' | t }}</button>
+  </div>
+}
 
 <router-outlet />

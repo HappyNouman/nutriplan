@@ -73,7 +73,8 @@ nav a.active {
   font-weight: 600;
 }
 
-@media (max-width: 760px) {
+/* With 7 links the bar is too wide for small laptops, so the links go to their own row */
+@media (max-width: 1180px) {
   .topbar {
     flex-wrap: wrap;
     gap: 8px 12px;
@@ -99,4 +100,23 @@ nav a.active {
     padding: 8px 10px;
     font-size: 0.9rem;
   }
+}
+
+/* Meal reminder message under the top bar */
+.reminder-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1040px;
+  margin: 16px auto 0;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--green-100);
+  color: var(--green-900);
+  font-weight: 600;
+}
+
+.reminder-banner .btn {
+  padding: 6px 12px;
 }

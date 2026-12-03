@@ -1,0 +1,79 @@
+.reminder {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eef2ee;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 140px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.switch input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green-600);
+}
+
+input[type='time'] {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+input[type='time']:disabled {
+  color: var(--text-muted);
+  background: #f9fafb;
+}
+
+.test {
+  margin-left: auto;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.actions .btn-primary {
+  width: auto;
+}
+
+.ok {
+  color: var(--green-700);
+  font-weight: 600;
+}
+
+.notify {
+  margin-top: 18px;
+}
+
+.notify p {
+  margin: 0 0 10px;
+}
+
+.small {
+  font-size: 0.85rem;
+  margin: 10px 0 0 !important;
+}
+
+@media (max-width: 600px) {
+  .reminder {
+    flex-wrap: wrap;
+  }
+
+  .test {
+    margin-left: 0;
+  }
+}

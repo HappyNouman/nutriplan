@@ -1,0 +1,54 @@
+<main class="page">
+  <header class="page-header">
+    <h1>{{ 'reminders.title' | t }}</h1>
+    <p>{{ 'reminders.subtitle' | t }}</p>
+  </header>
+
+  @if (error()) {
+    <div class="alert" role="alert">{{ error() }}</div>
+  }
+
+  @if (loading()) {
+    <p class="muted">{{ 'common.loading' | t }}</p>
+  } @else {
+    <form class="panel" (ngSubmit)="save()">
+      @for (r of reminders(); track r.mealType) {
+        <div class="reminder">
+          <label class="switch">
+            <input type="checkbox" [name]="'on-' + r.mealType" [(ngModel)]="r.enabled" />
+            <span>{{ mealLabels[r.mealType] }}</span>
+          </label>
+          <input type="time" required [name]="'time-' + r.mealType" [(ngModel)]="r.time" [disabled]="!r.enabled" />
+          <button class="btn btn-ghost test" type="button" (click)="reminderService.remind(r.mealType)">
+            {{ 'reminders.test' | t }}
+          </button>
+        </div>
+      }
+
+      <div class="actions">
+        <button class="btn btn-primary" type="submit" [disabled]="saving()">
+          {{ (saving() ? 'reminders.saving' : 'reminders.save') | t }}
+        </button>
+        @if (saved()) {
+          <span class="ok">{{ 'reminders.saved' | t }}</span>
+        }
+      </div>
+    </form>
+
+    <section class="panel notify">
+      @switch (permission()) {
+        @case ('granted') {
+          <p class="ok">{{ 'reminders.allowed' | t }}</p>
+        }
+        @case ('default') {
+          <p>{{ 'reminders.askText' | t }}</p>
+          <button class="btn btn-secondary" type="button" (click)="allowNotifications()">{{ 'reminders.allow' | t }}</button>
+        }
+        @default {
+          <p class="muted">{{ 'reminders.blocked' | t }}</p>
+        }
+      }
+      <p class="muted small">{{ 'reminders.note' | t }}</p>
+    </section>
+  }
+</main>

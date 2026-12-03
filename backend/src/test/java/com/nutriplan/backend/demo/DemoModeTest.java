@@ -8,6 +8,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.http.MediaType.APPLICATION_JSON;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -40,5 +41,20 @@ class DemoModeTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.user.role").value("USER"))
                 .andExpect(jsonPath("$.user.dailyCalories").value(1694));
+    }
+
+    @Test
+    void demoUserHasFourWeeksOfWeights() throws Exception {
+        String response = mockMvc.perform(post("/api/auth/login").contentType(APPLICATION_JSON)
+                        .content("""
+                                {"email": "user@nutriplan.demo", "password": "demo1234"}
+                                """))
+                .andReturn().getResponse().getContentAsString();
+        String token = com.jayway.jsonpath.JsonPath.read(response, "$.token");
+
+        mockMvc.perform(get("/api/weights").header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(4))
+                .andExpect(jsonPath("$[3].weightKg").value(68.0));
     }
 }

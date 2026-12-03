@@ -216,6 +216,74 @@ class ApiIntegrationTest {
                 .andExpect(jsonPath("$.detail").value("Invalid email or password"));
     }
 
+    // ---------- Weight tracking ----------
+
+    @Test
+    void savingTheWeightTwiceInOneWeekKeepsOneEntry() throws Exception {
+        String token = register("weight@test.com");
+
+        mockMvc.perform(put("/api/weights").header("Authorization", token)
+                        .contentType(APPLICATION_JSON).content("{\"weightKg\": 70.5}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].weightKg").value(70.5));
+
+        // Same week again: the weight is replaced, not added
+        mockMvc.perform(put("/api/weights").header("Authorization", token)
+                        .contentType(APPLICATION_JSON).content("{\"weightKg\": 69.8}"))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/api/weights").header("Authorization", token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].weightKg").value(69.8));
+    }
+
+    @Test
+    void aWrongWeightGives400() throws Exception {
+        String token = register("badweight@test.com");
+
+        mockMvc.perform(put("/api/weights").header("Authorization", token)
+                        .contentType(APPLICATION_JSON).content("{\"weightKg\": 700}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    // ---------- Meal reminders ----------
+
+    @Test
+    void remindersHaveDefaultsAndCanBeSaved() throws Exception {
+        String token = register("remind@test.com");
+
+        // Nothing saved yet: 4 meals, all off
+        mockMvc.perform(get("/api/reminders").header("Authorization", token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(4))
+                .andExpect(jsonPath("$[0].mealType").value("BREAKFAST"))
+                .andExpect(jsonPath("$[0].enabled").value(false));
+
+        String body = """
+                [{"mealType": "LUNCH", "time": "12:15", "enabled": true}]
+                """;
+        mockMvc.perform(put("/api/reminders").header("Authorization", token)
+                        .contentType(APPLICATION_JSON).content(body))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/api/reminders").header("Authorization", token))
+                .andExpect(jsonPath("$[1].mealType").value("LUNCH"))
+                .andExpect(jsonPath("$[1].time").value(containsString("12:15")))
+                .andExpect(jsonPath("$[1].enabled").value(true))
+                .andExpect(jsonPath("$[0].enabled").value(false));  // breakfast did not change
+    }
+
+    @Test
+    void aReminderWithoutATimeGives400() throws Exception {
+        String token = register("badremind@test.com");
+
+        mockMvc.perform(put("/api/reminders").header("Authorization", token)
+                        .contentType(APPLICATION_JSON).content("[{\"mealType\": \"LUNCH\", \"enabled\": true}]"))
+                .andExpect(status().isBadRequest());
+    }
+
     // ---------- Swagger ----------
 
     @Test

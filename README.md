@@ -20,6 +20,9 @@ The full project documentation is in [docs/NutriPlan-Documentation.pdf](docs/Nut
 - Swap: if you don't like a meal, you can swap just that one for something similar.
 - Shopping list: all the ingredients for the week, added up and grouped by section of the shop.
   You can tick things off and the ticks are saved.
+- Weight progress: write down your weight once a week and see it on a chart.
+- Meal reminders: pick a time for each meal, and while the app is open it reminds you
+  what to eat (also as a browser notification if you allow it).
 - Admin page: an admin can add, edit and disable meals.
 - The whole app works in English and Czech.
 
@@ -42,13 +45,21 @@ and you don't need any settings file.
 ```bash
 cd backend
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=demo
+
+```
+
+```PowerShell
+
+cd backend
+./mvnw spring-boot:run "-Dspring-boot.run.profiles=demo"
+
 ```
 
 Then start the frontend as described below. Two accounts are ready:
 
 | Email | Password | |
 |---|---|---|
-| `user@nutriplan.demo` | `demo1234` | normal user, profile already filled in |
+| `user@nutriplan.demo` | `demo1234` | normal user, profile and 4 weeks of weights already filled in |
 | `admin@nutriplan.demo` | `demo1234` | admin |
 
 Everything is kept in memory, so it's gone when you stop the backend.
@@ -98,9 +109,9 @@ cd backend
 ./mvnw test
 ```
 
-There are 57 backend tests. 38 of them are unit tests for the calorie calculation, the plan
-generator and the shopping list. The other 19 start the whole app and send real HTTP requests
-(register, login, the full flow, the security checks, and demo mode). They run against an in-memory H2
+There are 62 backend tests. 38 of them are unit tests for the calorie calculation, the plan
+generator and the shopping list. The other 24 start the whole app and send real HTTP requests
+(register, login, the full flow, weight and reminders, the security checks, and demo mode). They run against an in-memory H2
 database, so running them doesn't touch the real data.
 
 ## API
@@ -118,6 +129,8 @@ Everything except register and login needs `Authorization: Bearer <token>`.
 | POST | `/api/plans/items/{itemId}/swap` | swap one meal |
 | GET | `/api/shopping-list` | this week's shopping list |
 | PUT | `/api/shopping-list/checked` | tick / untick an item |
+| GET, PUT | `/api/weights` | weight history / save this week's weight |
+| GET, PUT | `/api/reminders` | read / save the meal reminders |
 | GET, POST | `/api/admin/meals` | list / add meals (admin) |
 | PUT | `/api/admin/meals/{id}` | edit a meal (admin) |
 | POST | `/api/admin/meals/{id}/disable`, `/enable` | disable / enable a meal (admin) |
@@ -143,6 +156,6 @@ frontend/src/app
 ## What I'd like to add next
 
 - Ingredients (and Czech names) in the admin form, so new meals also show up in the shopping list
-- Tracking weight over time with a chart
+- Reminders by e-mail or push, so they also work when the app is closed
 - Flyway migrations instead of letting Hibernate update the schema
 - Docker, so the whole thing starts with one command

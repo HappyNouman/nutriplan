@@ -42,6 +42,16 @@ export const routes: Routes = [
         loadComponent: () => import('./features/shopping/shopping').then((m) => m.Shopping),
       },
       {
+        path: 'progress',
+        title: t('title.progress'),
+        loadComponent: () => import('./features/progress/progress').then((m) => m.Progress),
+      },
+      {
+        path: 'reminders',
+        title: t('title.reminders'),
+        loadComponent: () => import('./features/reminders/reminders').then((m) => m.Reminders),
+      },
+      {
         path: 'admin',
         title: t('title.admin'),
         canActivate: [adminGuard],

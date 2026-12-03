@@ -12,6 +12,8 @@ export const EN = {
   'title.plan': 'Meal plan · NutriPlan',
   'title.shopping': 'Shopping list · NutriPlan',
   'title.admin': 'Admin · NutriPlan',
+  'title.progress': 'Weight progress · NutriPlan',
+  'title.reminders': 'Meal reminders · NutriPlan',
 
   // Top bar
   'nav.dashboard': 'Dashboard',
@@ -19,6 +21,8 @@ export const EN = {
   'nav.shopping': 'Shopping list',
   'nav.profile': 'Health profile',
   'nav.admin': 'Admin',
+  'nav.progress': 'Progress',
+  'nav.reminders': 'Reminders',
   'nav.logout': 'Log out',
   'language.label': 'Language',
 
@@ -217,6 +221,35 @@ export const EN = {
   'admin.updated': '"{name}" was updated.',
   'admin.enabledMsg': '"{name}" was enabled.',
   'admin.disabledMsg': '"{name}" was disabled.',
+
+  // Weight progress
+  'progress.title': 'Weight progress',
+  'progress.subtitle': 'Write down your weight once a week and see how it changes.',
+  'progress.thisWeek': 'Your weight this week (kg)',
+  'progress.save': 'Save',
+  'progress.saving': 'Saving…',
+  'progress.saved': '✓ Weight saved',
+  'progress.weightError': 'Enter a weight between 30 and 300 kg.',
+  'progress.empty': 'No weight saved yet. Write your weight above to start.',
+  'progress.chartTitle': 'Your weight by week',
+  'progress.change': 'Change since the first week: {change} kg',
+  'progress.oneWeek': 'Save your weight again next week to see the line.',
+
+  // Meal reminders
+  'reminders.title': 'Meal reminders',
+  'reminders.subtitle': 'Choose when NutriPlan reminds you of your meals. The reminder tells you the meal from today\'s plan.',
+  'reminders.test': 'Show now',
+  'reminders.save': 'Save reminders',
+  'reminders.saving': 'Saving…',
+  'reminders.saved': '✓ Reminders saved',
+  'reminders.askText': 'NutriPlan can also show the reminders as browser notifications.',
+  'reminders.allow': 'Allow notifications',
+  'reminders.allowed': '✓ Browser notifications are allowed.',
+  'reminders.blocked': 'Browser notifications are off. You will still see the reminders inside NutriPlan.',
+  'reminders.note': 'Reminders work while NutriPlan is open in a browser tab.',
+  'reminder.message': 'Meal time – {meal}: {name}',
+  'reminder.messageNoPlan': 'Meal time – {meal}!',
+  'reminder.close': 'Close',
 };
 
 export type TranslationKey = keyof typeof EN;
@@ -230,12 +263,16 @@ export const CS: Record<TranslationKey, string> = {
   'title.plan': 'Jídelníček · NutriPlan',
   'title.shopping': 'Nákupní seznam · NutriPlan',
   'title.admin': 'Administrace · NutriPlan',
+  'title.progress': 'Vývoj váhy · NutriPlan',
+  'title.reminders': 'Připomínky jídel · NutriPlan',
 
   'nav.dashboard': 'Přehled',
   'nav.plan': 'Jídelníček',
   'nav.shopping': 'Nákupní seznam',
   'nav.profile': 'Zdravotní profil',
   'nav.admin': 'Administrace',
+  'nav.progress': 'Pokrok',
+  'nav.reminders': 'Připomínky',
   'nav.logout': 'Odhlásit se',
   'language.label': 'Jazyk',
 
@@ -424,4 +461,31 @@ export const CS: Record<TranslationKey, string> = {
   'admin.updated': 'Jídlo „{name}“ bylo upraveno.',
   'admin.enabledMsg': 'Jídlo „{name}“ bylo zapnuto.',
   'admin.disabledMsg': 'Jídlo „{name}“ bylo vypnuto.',
+
+  'progress.title': 'Vývoj váhy',
+  'progress.subtitle': 'Jednou týdně si zapište váhu a sledujte, jak se mění.',
+  'progress.thisWeek': 'Vaše váha tento týden (kg)',
+  'progress.save': 'Uložit',
+  'progress.saving': 'Ukládání…',
+  'progress.saved': '✓ Váha uložena',
+  'progress.weightError': 'Zadejte váhu od 30 do 300 kg.',
+  'progress.empty': 'Zatím nemáte uloženou žádnou váhu. Začněte zapsáním váhy výše.',
+  'progress.chartTitle': 'Vaše váha po týdnech',
+  'progress.change': 'Změna od prvního týdne: {change} kg',
+  'progress.oneWeek': 'Uložte váhu znovu příští týden a uvidíte křivku.',
+
+  'reminders.title': 'Připomínky jídel',
+  'reminders.subtitle': 'Vyberte, kdy vám NutriPlan připomene jídlo. Připomínka ukáže jídlo z dnešního plánu.',
+  'reminders.test': 'Ukázat teď',
+  'reminders.save': 'Uložit připomínky',
+  'reminders.saving': 'Ukládání…',
+  'reminders.saved': '✓ Připomínky uloženy',
+  'reminders.askText': 'NutriPlan může připomínky ukazovat i jako oznámení prohlížeče.',
+  'reminders.allow': 'Povolit oznámení',
+  'reminders.allowed': '✓ Oznámení prohlížeče jsou povolena.',
+  'reminders.blocked': 'Oznámení prohlížeče jsou vypnutá. Připomínky uvidíte i tak přímo v NutriPlanu.',
+  'reminders.note': 'Připomínky fungují, dokud je NutriPlan otevřený v prohlížeči.',
+  'reminder.message': 'Čas jídla – {meal}: {name}',
+  'reminder.messageNoPlan': 'Čas jídla – {meal}!',
+  'reminder.close': 'Zavřít',
 };

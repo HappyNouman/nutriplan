@@ -1,0 +1,57 @@
+<main class="page">
+  <header class="page-header">
+    <h1>{{ 'progress.title' | t }}</h1>
+    <p>{{ 'progress.subtitle' | t }}</p>
+  </header>
+
+  @if (error()) {
+    <div class="alert" role="alert">{{ error() }}</div>
+  }
+
+  <form class="panel weight-form" (ngSubmit)="save()">
+    <label for="weight">{{ 'progress.thisWeek' | t }}</label>
+    <div class="row">
+      <input id="weight" name="weight" type="number" min="30" max="300" step="0.1"
+             [(ngModel)]="weight" [class.invalid]="invalidWeight()" />
+      <button class="btn btn-primary" type="submit" [disabled]="saving() || weight === null || invalidWeight()">
+        {{ (saving() ? 'progress.saving' : 'progress.save') | t }}
+      </button>
+    </div>
+    @if (invalidWeight()) {
+      <span class="field-error">{{ 'progress.weightError' | t }}</span>
+    }
+    @if (saved()) {
+      <span class="ok">{{ 'progress.saved' | t }}</span>
+    }
+  </form>
+
+  @if (loading()) {
+    <p class="muted">{{ 'common.loading' | t }}</p>
+  } @else if (entries().length === 0) {
+    <section class="panel"><p class="muted">{{ 'progress.empty' | t }}</p></section>
+  } @else {
+    <section class="panel">
+      <h2>{{ 'progress.chartTitle' | t }}</h2>
+      @if (entries().length > 1) {
+        <p class="change">{{ 'progress.change' | t: { change: (change() > 0 ? '+' : '') + (change() | number: '1.0-1') } }}</p>
+      } @else {
+        <p class="muted">{{ 'progress.oneWeek' | t }}</p>
+      }
+
+      <svg [attr.viewBox]="'0 0 ' + width + ' ' + height" class="chart" role="img">
+        <!-- Lines for the lowest and highest weight -->
+        <line [attr.x1]="padding" [attr.x2]="width - padding" [attr.y1]="padding" [attr.y2]="padding" class="grid" />
+        <line [attr.x1]="padding" [attr.x2]="width - padding" [attr.y1]="height - padding" [attr.y2]="height - padding" class="grid" />
+        <text x="2" [attr.y]="padding + 4" class="axis">{{ maxKg() }} kg</text>
+        <text x="2" [attr.y]="height - padding + 4" class="axis">{{ minKg() }} kg</text>
+
+        <polyline [attr.points]="line()" class="line" />
+        @for (p of points(); track p.entry.weekStart) {
+          <circle [attr.cx]="p.x" [attr.cy]="p.y" r="5" class="dot" />
+          <text [attr.x]="p.x" [attr.y]="p.y - 12" class="value">{{ p.entry.weightKg }}</text>
+          <text [attr.x]="p.x" [attr.y]="height - 8" class="axis center">{{ p.entry.weekStart | date: ('format.shortDate' | t) }}</text>
+        }
+      </svg>
+    </section>
+  }
+</main>

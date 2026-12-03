@@ -1,0 +1,81 @@
+.weight-form {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.weight-form label {
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+.row input {
+  font: inherit;
+  width: 140px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.row input.invalid {
+  border-color: var(--danger);
+}
+
+.row .btn-primary {
+  width: auto;
+}
+
+.ok {
+  color: var(--green-700);
+  font-weight: 600;
+}
+
+.change {
+  margin: -8px 0 12px;
+  font-weight: 600;
+  color: var(--green-700);
+}
+
+/* Chart (plain SVG, no chart library) */
+.chart {
+  width: 100%;
+  height: auto;
+}
+
+.grid {
+  stroke: #e5e7eb;
+  stroke-dasharray: 4 4;
+}
+
+.line {
+  fill: none;
+  stroke: var(--green-600);
+  stroke-width: 3;
+}
+
+.dot {
+  fill: #fff;
+  stroke: var(--green-700);
+  stroke-width: 3;
+}
+
+.value {
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--green-900);
+  text-anchor: middle;
+}
+
+.axis {
+  font-size: 11px;
+  fill: var(--text-muted);
+}
+
+.axis.center {
+  text-anchor: middle;
+}
